@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.name }} | Portfolio Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="profile-img">SM</div>
+        <h1>{{ data.name }}</h1>
+        <p>Computer Science Engineering Student @ NIST University</p>
+        
+        <nav class="nav-links">
+            <ul>
+                <li><a href="#summary">Overview</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </nav>
+
+        <div class="contact-info">
+            <div>📍 {{ data.location }}</div>
+            <div>📧 {{ data.contact.email }}</div>
+            <div>📞 {{ data.contact.phone }}</div>
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+                <a href="https://{{ data.contact.linkedin }}" target="_blank" style="color: var(--accent-primary); text-decoration: none;">LinkedIn</a>
+                <a href="https://{{ data.contact.github }}" target="_blank" style="color: var(--accent-secondary); text-decoration: none;">GitHub</a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <div class="dashboard">
+            <!-- Summary -->
+            <section id="summary" class="card summary-card">
+                <h2><span>✨</span> Summary</h2>
+                <p style="line-height: 1.6;">{{ data.summary }}</p>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="card skills-card">
+                <h2><span>🛠️</span> Technical Skills</h2>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="font-size: 0.8rem; display: block; margin-bottom: 5px; color: var(--accent-secondary);">LANGUAGES</strong>
+                    {% for item in data.skills.languages %}
+                        <span class="skill-tag">{{ item }}</span>
+                    {% endfor %}
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="font-size: 0.8rem; display: block; margin-bottom: 5px; color: var(--accent-secondary);">WEB DEVELOPMENT</strong>
+                    {% for item in data.skills.web_dev %}
+                        <span class="skill-tag">{{ item }}</span>
+                    {% endfor %}
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="font-size: 0.8rem; display: block; margin-bottom: 5px; color: var(--accent-secondary);">DATABASES & DSA</strong>
+                    {% for item in data.skills.database %}
+                        <span class="skill-tag">{{ item }}</span>
+                    {% endfor %}
+                    {% for item in data.skills.dsa %}
+                        <span class="skill-tag">{{ item }}</span>
+                    {% endfor %}
+                </div>
+                <div>
+                    <strong style="font-size: 0.8rem; display: block; margin-bottom: 5px; color: var(--accent-secondary);">TOOLS & PLATFORMS</strong>
+                    {% for item in data.skills.tools %}
+                        <span class="skill-tag">{{ item }}</span>
+                    {% endfor %}
+                    {% for item in data.skills.platforms %}
+                        <span class="skill-tag">{{ item }}</span>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="card experience-card">
+                <h2><span>💼</span> Experience</h2>
+                <div class="item-list">
+                    {% for exp in data.experience %}
+                    <div class="item">
+                        <h3>{{ exp.role }} - {{ exp.company }}</h3>
+                        <span>{{ exp.duration }}</span>
+                        <p>{{ exp.highlights[0] }}...</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="card education-card">
+                <h2><span>🎓</span> Education</h2>
+                <div class="item-list">
+                    {% for edu in data.education %}
+                    <div class="item">
+                        <h3>{{ edu.degree }}</h3>
+                        <p style="margin: 0; font-weight: 500;">{{ edu.institution }}</p>
+                        <span>{{ edu.duration }} | {{ edu.score }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="card projects-card">
+                <h2><span>🚀</span> Projects</h2>
+                <div class="dashboard" style="grid-template-columns: repeat(3, 1fr); padding: 0; gap: 1rem;">
+                    {% for project in data.projects %}
+                    <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <h3 style="font-size: 0.9rem; color: var(--text-bright);">{{ project.title }}</h3>
+                        <p style="font-size: 0.75rem; color: var(--accent-primary); margin-bottom: 5px;">{{ project.tech }}</p>
+                        <p style="font-size: 0.8rem; opacity: 0.7;">{{ project.description[:80] }}...</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Leadership -->
+            <section id="leadership" class="card">
+                <h2><span>🏆</span> Leadership</h2>
+                <div class="item-list">
+                    {% for item in data.leadership[:2] %}
+                    <div class="item">
+                        <h3>{{ item.role }}</h3>
+                        <p style="font-size: 0.8rem;">{{ item.org }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Chatbot UI -->
+    <div class="chat-bubble" id="chatBubble">
+        💬
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h3>AI Portfolio Assistant</h3>
+            <span class="close-chat" id="closeChat">✕</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai">
+                Hello! I'm Sujal's AI assistant. Ask me anything about his projects, skills, or experience!
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type a message...">
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBubble = document.getElementById('chatBubble');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatBubble.addEventListener('click', () => {
+            chatWindow.classList.add('active');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Append user message
+            appendMessage(message, 'user');
+            chatInput.value = '';
+
+            // Show loading
+            const loadingMsg = appendMessage('...', 'ai');
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                const data = await response.json();
+                
+                // Remove loading and show AI response
+                loadingMsg.remove();
+                if (data.response) {
+                    appendMessage(data.response, 'ai');
+                } else {
+                    appendMessage('Error: ' + data.error, 'ai');
+                }
+            } catch (err) {
+                loadingMsg.remove();
+                appendMessage('Oops! Something went wrong.', 'ai');
+            }
+        }
+
+        function appendMessage(text, role) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${role}`;
+            msgDiv.innerText = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgDiv;
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+
+</body>
+</html>
